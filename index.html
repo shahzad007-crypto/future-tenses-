@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Future Tense - will | Interactive Worksheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f8fafc; font-family: 'Segoe UI', sans-serif; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .input-line { border-bottom: 2px solid #cbd5e1; outline: none; transition: border-color 0.2s; background: transparent; }
+        .input-line:focus { border-color: #3b82f6; }
+        
+        /* Red Bold 40PX Score Circle */
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border: 8px solid #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 40px;
+            text-align: center;
+            line-height: 1.1;
+            flex-direction: column;
+            background: white;
+        }
+        
+        .correct-input { border-color: #10b981 !important; color: #059669; font-weight: bold; }
+        .wrong-input { border-color: #ef4444 !important; color: #dc2626; font-weight: bold; }
+        .cross-indicator { color: #dc2626; font-weight: bold; margin-left: 10px; font-size: 1.2rem; }
+        
+        /* Message Box for warnings */
+        #message-box { display: none; }
+
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <header class="text-center bg-white p-6 rounded-xl shadow-sm border-b-4 border-blue-600">
+            <h1 class="text-xl font-bold uppercase text-slate-800">Preparatory Studies Center</h1>
+            <h2 class="text-lg font-semibold text-slate-700">General Foundation Program – GE 3</h2>
+            <p class="text-xs text-slate-500 mt-1">UTAS-Ibra_PSC_GFP_ GE3_STM for Grammar_AY 2025-2026</p>
+            <p class="text-blue-600 font-bold mt-2">Grammatical Item: Simple Future Tense - will</p>
+            
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 no-print text-left">
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold text-gray-500 uppercase">Name:</label>
+                    <input type="text" id="student-name" class="border-b p-1 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold text-gray-500 uppercase">Date:</label>
+                    <input type="text" id="student-date" class="border-b p-1 outline-none focus:border-blue-500">
+                </div>
+            </div>
+        </header>
+
+        <!-- TOP SCORE AREA (Hidden until submission) -->
+        <div id="top-result-area" class="hidden text-center bg-white p-6 rounded-xl shadow-md border-2 border-red-100">
+            <div class="score-circle">
+                <span class="text-xs uppercase text-slate-500 font-normal">Marks</span>
+                <span id="top-score-text">0 / 20</span>
+            </div>
+            <p class="text-slate-500 text-sm italic">Review your answers below. Wrong answers are marked with an '❌'. Ask your teacher if you have questions!</p>
+        </div>
+
+        <!-- Warning Message Area -->
+        <div id="message-box" class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded shadow-sm no-print">
+            <p class="font-bold">Worksheet Incomplete</p>
+            <p>Please answer all questions before submitting.</p>
+        </div>
+
+        <!-- Part A -->
+        <section class="card p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-8 border-blue-500 pl-4">Part A: Multiple Choice</h2>
+            <p class="text-slate-500 mb-6 italic">Instructions: Choose the correct answer. <b>Note: Once chosen, you cannot change your answer.</b></p>
+            
+            <div class="space-y-8" id="mc-container">
+                <!-- Question 1 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">1. The chart shows that the number of internet users _____ significantly by 2030.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q1" value="a" onchange="lockChoice('q1')"> increases</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q1" value="b" data-correct="true" onchange="lockChoice('q1')"> will increase</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q1" value="c" onchange="lockChoice('q1')"> is increasing</label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">2. Many experts believe governments _____ stricter environmental laws in the future.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q2" value="a" onchange="lockChoice('q2')"> introduce</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q2" value="b" onchange="lockChoice('q2')"> are introducing</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q2" value="c" data-correct="true" onchange="lockChoice('q2')"> will introduce</label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">3. According to the projection, car ownership _____ in urban areas. (Negative form)</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q3" value="a" data-correct="true" onchange="lockChoice('q3')"> will not decrease</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q3" value="b" onchange="lockChoice('q3')"> not will decrease</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q3" value="c" onchange="lockChoice('q3')"> does not decrease</label>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">4. I think renewable energy _____ a key role in solving climate change.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q4" value="a" onchange="lockChoice('q4')"> plays</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q4" value="b" data-correct="true" onchange="lockChoice('q4')"> will play</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q4" value="c" onchange="lockChoice('q4')"> is playing</label>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">5. The line graph suggests that unemployment _____ stable over the next five years.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q5" value="a" onchange="lockChoice('q5')"> remains</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q5" value="b" data-correct="true" onchange="lockChoice('q5')"> will remain</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q5" value="c" onchange="lockChoice('q5')"> is remaining</label>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">6. Complete the sentence using “going to”: The government has announced new policies, so taxes _____ next year.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q6" value="a" data-correct="true" onchange="lockChoice('q6')"> are going to increase</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q6" value="b" onchange="lockChoice('q6')"> will go to increase</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q6" value="c" onchange="lockChoice('q6')"> was going to increase</label>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">7. By 2050, the population of the city _____ over 10 million.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q7" value="a" onchange="lockChoice('q7')"> reaches</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q7" value="b" data-correct="true" onchange="lockChoice('q7')"> will reach</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q7" value="c" onchange="lockChoice('q7')"> is reaching</label>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">8. Many people argue that online education _____ traditional classrooms.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q8" value="a" onchange="lockChoice('q8')"> replaces</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q8" value="b" data-correct="true" onchange="lockChoice('q8')"> will replace</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q8" value="c" onchange="lockChoice('q8')"> is replacing</label>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">9. In my opinion, governments _____ invest more in public transport.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q9" value="a" data-correct="true" onchange="lockChoice('q9')"> will</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q9" value="b" onchange="lockChoice('q9')"> are</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q9" value="c" onchange="lockChoice('q9')"> have</label>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">10. The demand for electric vehicles _____ sharply according to the forecast.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q10" value="a" onchange="lockChoice('q10')"> increases</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q10" value="b" data-correct="true" onchange="lockChoice('q10')"> will increase</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q10" value="c" onchange="lockChoice('q10')"> increased</label>
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">11. Complete the sentence: I am sure this trend _____ continue in the coming decades.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q11" value="a" data-correct="true" onchange="lockChoice('q11')"> will</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q11" value="b" onchange="lockChoice('q11')"> are</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q11" value="c" onchange="lockChoice('q11')"> have</label>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">12. Experts predict that life expectancy _____ longer in developed countries.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q12" value="a" onchange="lockChoice('q12')"> becomes</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q12" value="b" data-correct="true" onchange="lockChoice('q12')"> will become</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q12" value="c" onchange="lockChoice('q12')"> is becoming</label>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">13. If governments fail to act, pollution ____ worse.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q13" value="a" onchange="lockChoice('q13')"> becomes</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q13" value="b" data-correct="true" onchange="lockChoice('q13')"> will become</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q13" value="c" onchange="lockChoice('q13')"> became</label>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">14. According to the data, sales of smartphones _____ (increase) next year.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q14" value="a" onchange="lockChoice('q14')"> increased</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q14" value="b" data-correct="true" onchange="lockChoice('q14')"> will increase</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q14" value="c" onchange="lockChoice('q14')"> not increase</label>
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="q-mc-group">
+                    <p class="font-semibold mb-3">15. I believe the pie chart _____ show a more balanced distribution in the future.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q15" value="a" onchange="lockChoice('q15')"> is going to</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q15" value="b" data-correct="true" onchange="lockChoice('q15')"> will</label>
+                        <label class="border p-3 rounded-lg flex items-center gap-2 cursor-pointer hover:bg-blue-50"><input type="radio" name="q15" value="c" onchange="lockChoice('q15')"> has</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part B -->
+        <section class="card p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-8 border-blue-500 pl-4">Part B: Rewrite and Transform</h2>
+            <p class="text-slate-500 mb-6 italic">Instructions: Rewrite the sentences into the future tense or complete as required.</p>
+            
+            <div class="space-y-6 text-lg">
+                <div class="space-y-2">
+                    <p>16. Public awareness increases due to media campaigns.</p>
+                    <div class="flex items-center gap-2">
+                        <span>→</span>
+                        <input type="text" data-ans="Public awareness will increase due to media campaigns." class="input-line w-full p-1 q-text">
+                        <span class="cross-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p>17. The report concludes that income inequality _____ (verb?) a major issue. (Negative prediction)</p>
+                    <div class="flex items-center gap-2">
+                        <span>→</span>
+                        <input type="text" data-ans="will not be|won't be" class="input-line w-full p-1 q-text" placeholder="Type the verb form only">
+                        <span class="cross-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p>18. It is predicted that carbon emissions rise steadily.</p>
+                    <div class="flex items-center gap-2">
+                        <span>→</span>
+                        <input type="text" data-ans="It is predicted that carbon emissions will rise steadily.|Carbon emissions will rise steadily." class="input-line w-full p-1 q-text">
+                        <span class="cross-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p>19. The bar chart indicates that female employment will be higher than male employment. (Question form)</p>
+                    <div class="flex items-center gap-2">
+                        <span>→</span>
+                        <input type="text" data-ans="Will female employment be higher than male employment?|Does the bar chart indicate that female employment will be higher than male employment?" class="input-line w-full p-1 q-text">
+                        <span class="cross-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p>20. This policy solves the problem.</p>
+                    <div class="flex items-center gap-2">
+                        <span>→</span>
+                        <input type="text" data-ans="This policy will solve the problem." class="input-line w-full p-1 q-text">
+                        <span class="cross-indicator"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Submission Button -->
+        <div class="text-center pb-20 no-print">
+            <button id="submit-btn" onclick="calculateScore()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transition transform active:scale-95">
+                SUBMIT AND CHECK SCORE
+            </button>
+            <p class="mt-4 text-slate-400 text-xs italic">The score will appear at the top after a full submission.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to lock multiple choice after one click
+        function lockChoice(groupName) {
+            const radios = document.getElementsByName(groupName);
+            radios.forEach(radio => {
+                if (!radio.checked) {
+                    radio.disabled = true;
+                }
+                // Also add a class to the selected label for styling
+                if (radio.checked) {
+                    radio.parentElement.classList.add('ring-2', 'ring-blue-500', 'bg-blue-50');
+                }
+            });
+        }
+
+        function calculateScore() {
+            const topResult = document.getElementById('top-result-area');
+            const messageBox = document.getElementById('message-box');
+            let score = 0;
+            const total = 20;
+            let incomplete = false;
+
+            // Reset UI
+            messageBox.style.display = 'none';
+
+            // Check Radios (1-15)
+            for (let i = 1; i <= 15; i++) {
+                const radios = document.getElementsByName('q' + i);
+                let selectedRadio = null;
+                
+                radios.forEach(radio => {
+                    if (radio.checked) selectedRadio = radio;
+                });
+
+                if (!selectedRadio) {
+                    incomplete = true;
+                }
+            }
+
+            // Check Text Inputs (16-20)
+            const textInputs = document.querySelectorAll('.q-text');
+            textInputs.forEach(input => {
+                if (input.value.trim() === "") {
+                    incomplete = true;
+                }
+            });
+
+            // If any answer is missing, do not show results
+            if (incomplete) {
+                messageBox.style.display = 'block';
+                window.scrollTo({ top: messageBox.offsetTop - 20, behavior: 'smooth' });
+                return;
+            }
+
+            // If complete, calculate score and show marks
+            for (let i = 1; i <= 15; i++) {
+                const radios = document.getElementsByName('q' + i);
+                radios.forEach(radio => {
+                    const label = radio.parentElement;
+                    if (radio.checked) {
+                        if (radio.hasAttribute('data-correct')) {
+                            score++;
+                            label.classList.add('bg-green-100', 'border-green-500', 'font-bold');
+                        } else {
+                            label.classList.add('bg-red-100', 'border-red-500');
+                        }
+                    }
+                });
+            }
+
+            textInputs.forEach(input => {
+                const userVal = input.value.trim().toLowerCase().replace(/[.,?!]/g, "");
+                const possibleAns = input.getAttribute('data-ans').toLowerCase().split('|').map(a => a.trim().replace(/[.,?!]/g, ""));
+                const indicator = input.parentElement.querySelector('.cross-indicator');
+                
+                input.classList.remove('correct-input', 'wrong-input');
+                indicator.innerHTML = "";
+                
+                if (possibleAns.includes(userVal)) {
+                    score++;
+                    input.classList.add('correct-input');
+                } else {
+                    input.classList.add('wrong-input');
+                    indicator.innerHTML = "❌"; // Cross for wrong answer
+                }
+            });
+
+            // Display Top Result
+            document.getElementById('top-score-text').innerText = `${score} / ${total}`;
+            topResult.classList.remove('hidden');
+            
+            // Hide Submit Button
+            document.getElementById('submit-btn').classList.add('hidden');
+
+            // Scroll to top to see score
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
